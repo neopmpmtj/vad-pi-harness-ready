@@ -12,6 +12,8 @@ The audio stays in memory. Ctrl+C stops the program and does not send a phrase t
 
 A new user should follow [docs/users-guide.md](docs/users-guide.md).
 
+An agent wiring this into pi should read [docs/pi-harness.md](docs/pi-harness.md) first.
+
 The short-clip gate is described in [src/short_clip_gate/README.md](src/short_clip_gate/README.md).
 
 The single-request classifier is described in [src/jev/README.md](src/jev/README.md).

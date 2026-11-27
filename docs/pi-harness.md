@@ -1,6 +1,26 @@
 # Wiring this listener into the pi agent
 
-This file is for the agent that attaches this listener to the main agent in `~/.pi`. The listener is already shaped for that. Nothing under `~/.pi` has been changed.
+This file is for the agent that attaches this listener to the main agent in `~/.pi`. Read it before editing either repo. The listener is already shaped for that attachment.
+
+## Where this checkout stands
+
+This work continues from `~/.pi/vad-code`. The earlier copy is still at `~/python/261127-VAD&transcribe&match&jev-wired&harness-ready/vad-pi-harness-ready`. Edit this checkout.
+
+This directory is its own git repo. The remote is `https://github.com/neopmpmtj/vad-pi-harness-ready.git`. At the copy it was commit `50b9f99` (`first commit`), level with `origin/main`. There is no `.venv` here. From this directory:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+`src/transcribe/.env` and `src/jev/.env` were copied. Both are gitignored.
+
+It is not a submodule yet. That is the decided shape, the same way `jev-classifier` is registered in `~/.pi/.gitmodules`. pi-workspace still has `vad-code/testfile.txt` in its index, and that file is gone from disk. `vad-code/` is in `~/.pi/.gitignore` so a shutdown cannot commit this source, or `recordings/`, into pi-workspace. Remove that ignore line in the same pi-workspace commit that adds the gitlink.
+
+`agent/extensions/auto-sync.ts` runs `git add -A` in `~/.pi` on session shutdown and pushes pi-workspace. It does not commit or push this listener repo. Commit and push this repo to GitHub before any pi-workspace commit records a new submodule pin. Otherwise the VPS `git submodule update` cannot fetch that commit.
+
+The VPS has no microphone. The `.env` files do not travel with the repo. An extension under `~/.pi/agent/extensions/` loads on every host, so the listener process starts only when this laptop asks for it.
 
 Run it from this repository, with the virtualenv active:
 
